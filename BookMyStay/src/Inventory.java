@@ -1,33 +1,54 @@
 /**
- * Inventory class holds the availability state of all room types.
- * This acts as the centralized inventory manager.
+ * Inventory Service
+ * Maintains room availability and updates inventory safely.
  *
- * @version 4.0
+ * @version 6.0
  */
 
 class Inventory {
 
-    private int singleRooms;
-    private int doubleRooms;
-    private int suiteRooms;
+    private int single;
+    private int doubleRoom;
+    private int suite;
 
-    public Inventory(int singleRooms, int doubleRooms, int suiteRooms) {
-        this.singleRooms = singleRooms;
-        this.doubleRooms = doubleRooms;
-        this.suiteRooms = suiteRooms;
+    // Constructor
+    public Inventory(int single, int doubleRoom, int suite) {
+        this.single = single;
+        this.doubleRoom = doubleRoom;
+        this.suite = suite;
     }
 
-    // Read-only getters (no setters to protect state)
+    // Getters (read availability)
 
-    public int getSingleRooms() {
-        return singleRooms;
+    public int getSingle() {
+        return single;
     }
 
-    public int getDoubleRooms() {
-        return doubleRooms;
+    public int getDoubleRoom() {
+        return doubleRoom;
     }
 
-    public int getSuiteRooms() {
-        return suiteRooms;
+    public int getSuite() {
+        return suite;
+    }
+
+    // Decrement methods (update inventory)
+
+    public void decrementSingle() {
+        if (single > 0) {
+            single--;
+        }
+    }
+
+    public void decrementDouble() {
+        if (doubleRoom > 0) {
+            doubleRoom--;
+        }
+    }
+
+    public void decrementSuite() {
+        if (suite > 0) {
+            suite--;
+        }
     }
 }
