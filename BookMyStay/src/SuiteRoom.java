@@ -1,5 +1,7 @@
 /**
- * Represents a Suite Room in the hotel.
+ * Concrete class representing a Suite Room.
+ *
+ * @version 2.0
  */
 
 class SuiteRoom extends Room {

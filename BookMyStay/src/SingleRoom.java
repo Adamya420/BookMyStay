@@ -1,5 +1,7 @@
 /**
- * Represents a Single Room in the hotel.
+ * Concrete class representing a Single Room.
+ *
+ * @version 2.0
  */
 
 class SingleRoom extends Room {
